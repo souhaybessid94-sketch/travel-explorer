@@ -48,7 +48,7 @@ class CountriesProvider extends ChangeNotifier {
   }
 
   List<Country> get favorites =>
-      _all.where((c) => _favorites.contains(c.code)).toList();
+      _all.where((c) => _favorites.contains(c.id)).toList();
 
   static List<Country> search(List<Country> list, String query) {
     final q = query.trim().toLowerCase();
@@ -57,7 +57,7 @@ class CountriesProvider extends ChangeNotifier {
 
   Country? byCode(String code) {
     for (final country in _all) {
-      if (country.code == code) return country;
+      if (country.id == code) return country;
     }
     return null;
   }

@@ -28,7 +28,7 @@ class DetailScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isFavorite = context.select<CountriesProvider, bool>(
-        (p) => p.isFavorite(country.code));
+        (p) => p.isFavorite(country.id));
     Widget flag = FlagImage(url: country.flagUrl, height: 180);
     if (heroTag != null) flag = Hero(tag: heroTag!, child: flag);
 
@@ -40,7 +40,7 @@ class DetailScreen extends StatelessWidget {
             tooltip: 'Favorite',
             icon: Icon(isFavorite ? Icons.favorite : Icons.favorite_border),
             onPressed: () =>
-                context.read<CountriesProvider>().toggleFavorite(country.code),
+                context.read<CountriesProvider>().toggleFavorite(country.id),
           ),
         ],
       ),

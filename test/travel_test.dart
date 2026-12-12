@@ -65,4 +65,11 @@ void main() {
     );
     expect(service.fetchAll(), throwsA(isA<ApiException>()));
   });
+    test('id falls back to the name when the code is empty', () {
+    final country = Country.fromJson({
+      'names': {'common': 'Abkhazia'},
+      'codes': {'alpha_2': ''},
+    });
+    expect(country.id, 'Abkhazia');
+  });
 }

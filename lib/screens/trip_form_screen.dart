@@ -28,7 +28,7 @@ class _TripFormScreenState extends State<TripFormScreen> {
     super.initState();
     final trip = widget.trip;
     _notes = TextEditingController(text: trip?.notes ?? '');
-    _code = trip?.countryCode ?? widget.destination?.code;
+    _code = trip?.countryCode ?? widget.destination?.id;
     _name = trip?.countryName ?? widget.destination?.name;
     if (trip != null) {
       _dates = DateTimeRange(start: trip.start, end: trip.end);
@@ -45,7 +45,7 @@ class _TripFormScreenState extends State<TripFormScreen> {
     final country = await CountryPickerScreen.pick(context);
     if (country == null || !mounted) return;
     setState(() {
-      _code = country.code;
+      _code = country.id;
       _name = country.name;
     });
   }
