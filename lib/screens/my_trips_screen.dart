@@ -59,7 +59,7 @@ class MyTripsScreen extends StatelessWidget {
           for (final country in favorites)
             ListTile(
               leading: SizedBox(
-                  width: 56, child: FlagImage(url: country.flagUrl)),
+                  width: 56, child: FlagImage(url: country.flagSrc)),
               title: Text(country.name),
               subtitle: Text(country.capital),
               trailing: IconButton(

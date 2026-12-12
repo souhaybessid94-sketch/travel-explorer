@@ -43,7 +43,7 @@ class _CountryPickerScreenState extends State<CountryPickerScreen> {
                 final country = results[i];
                 return ListTile(
                   leading: SizedBox(
-                      width: 56, child: FlagImage(url: country.flagUrl)),
+                      width: 56, child: FlagImage(url: country.flagSrc)),
                   title: Text(country.name),
                   onTap: () => Navigator.pop(context, country),
                 );

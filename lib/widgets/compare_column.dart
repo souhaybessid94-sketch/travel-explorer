@@ -18,7 +18,7 @@ class CompareColumn extends StatelessWidget {
     return Column(
       children: [
         const SizedBox(height: 8),
-        FlagImage(url: country.flagUrl, height: 80),
+        FlagImage(url: country.flagSrc, height: 80),
         _row('Population', formatNumber(country.population)),
         _row('Area', '${formatNumber(country.area.round())} km²'),
         _row('Currency', country.currencyCode ?? '—'),
