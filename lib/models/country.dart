@@ -25,7 +25,11 @@ class Country {
   });
 
   bool get hasCoordinates => latitude != null && longitude != null;
-
+  
+  /// Unique key for favorites, Hero tags and widget keys.
+  /// A few countries have an empty code in the API, so fall back to the name.
+  String get id => code.isNotEmpty ? code : name;
+  
   factory Country.fromJson(Map<String, dynamic> json) {
     final names = json['names'] as Map<String, dynamic>?;
     final codes = json['codes'] as Map<String, dynamic>?;

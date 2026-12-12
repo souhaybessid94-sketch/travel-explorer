@@ -65,7 +65,7 @@ class MyTripsScreen extends StatelessWidget {
               trailing: IconButton(
                 tooltip: 'Remove favorite',
                 icon: const Icon(Icons.favorite),
-                onPressed: () => countries.toggleFavorite(country.code),
+                onPressed: () => countries.toggleFavorite(country.id),
               ),
               onTap: () =>
                   Navigator.push(context, DetailScreen.route(country)),

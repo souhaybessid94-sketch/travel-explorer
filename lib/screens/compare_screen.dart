@@ -60,7 +60,7 @@ class CompareScreen extends StatelessWidget {
         if (country != null)
           // The key creates a new provider when the country changes.
           ChangeNotifierProvider(
-            key: ValueKey(country.code),
+            key: ValueKey(country.id),
             create: (context) =>
                 DestinationProvider(country, context.read(), context.read()),
             child: const CompareColumn(),

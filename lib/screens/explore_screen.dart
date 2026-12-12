@@ -110,11 +110,11 @@ class ExploreScreen extends StatelessWidget {
                       final country = countries[i];
                       return CountryCard(
                         country: country,
-                        isFavorite: provider.isFavorite(country.code),
+                        isFavorite: provider.isFavorite(country.id),
                         onTap: () => Navigator.push(
                           context,
                           DetailScreen.route(country,
-                              heroTag: 'flag-${country.code}'),
+                              heroTag: 'flag-${country.id}'),
                         ),
                       );
                     },
