@@ -29,7 +29,7 @@ class DetailScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final isFavorite = context.select<CountriesProvider, bool>(
         (p) => p.isFavorite(country.id));
-    Widget flag = FlagImage(url: country.flagUrl, height: 180);
+    Widget flag = FlagImage(url: country.flagSrc, height: 180);
     if (heroTag != null) flag = Hero(tag: heroTag!, child: flag);
 
     return Scaffold(

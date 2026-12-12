@@ -30,6 +30,11 @@ class Country {
   /// A few countries have an empty code in the API, so fall back to the name.
   String get id => code.isNotEmpty ? code : name;
   
+  /// Flag image used by the UI. flagcdn.com allows normal image loading on web.
+  String get flagSrc => code.isNotEmpty
+      ? 'https://flagcdn.com/w320/${code.toLowerCase()}.png'
+      : flagUrl;
+  
   factory Country.fromJson(Map<String, dynamic> json) {
     final names = json['names'] as Map<String, dynamic>?;
     final codes = json['codes'] as Map<String, dynamic>?;

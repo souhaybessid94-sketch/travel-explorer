@@ -28,7 +28,7 @@ class CountryCard extends StatelessWidget {
               Expanded(
                 child: Hero(
                   tag: 'flag-${country.id}',
-                  child: FlagImage(url: country.flagUrl),
+                  child: FlagImage(url: country.flagSrc),
                 ),
               ),
               const SizedBox(height: 8),
